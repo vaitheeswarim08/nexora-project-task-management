@@ -13,6 +13,10 @@ import type {
 } from '../types/nexora.ts';
 import { DEFAULT_PROJECT_TEMPLATES } from '../utils/templates.ts';
 import { recalculateProjectsProgress } from '../utils/risk.ts';
+import avatarAlexImg from '../assets/images/avatar_alex_1798781477045.jpg';
+import avatarSarahImg from '../assets/images/avatar_sarah_1798781477452.jpg';
+import avatarDavidImg from '../assets/images/avatar_david_1798781478240.jpg';
+import avatarEmilyImg from '../assets/images/avatar_emily_1798781478601.jpg';
 
 function isoOffset(daysFromNow: number, hoursOffset = 0): string {
   const date = new Date();
@@ -55,7 +59,7 @@ export function buildTechNovaDemoSnapshot(): WorkspaceSnapshot {
       jobTitle: 'VP of Delivery & Admin',
       department: 'Executive',
       organizationId: ORG_ID,
-      avatarUrl: '/src/assets/images/avatar_alex_1798781477045.jpg',
+      avatarUrl: avatarAlexImg,
       bio: 'Leads delivery governance, portfolio staffing, and client partnerships across TechNova Solutions.',
       notificationPrefs: defaultPrefs,
       createdAt: isoOffset(-180),
@@ -68,7 +72,7 @@ export function buildTechNovaDemoSnapshot(): WorkspaceSnapshot {
       jobTitle: 'Senior Project Manager',
       department: 'Program Management',
       organizationId: ORG_ID,
-      avatarUrl: '/src/assets/images/avatar_sarah_1798781477452.jpg',
+      avatarUrl: avatarSarahImg,
       bio: 'Coordinates platform redesign, analytics delivery, and stakeholder communication cadences.',
       notificationPrefs: defaultPrefs,
       createdAt: isoOffset(-165),
@@ -81,7 +85,7 @@ export function buildTechNovaDemoSnapshot(): WorkspaceSnapshot {
       jobTitle: 'Senior Full-Stack Developer',
       department: 'Engineering',
       organizationId: ORG_ID,
-      avatarUrl: '/src/assets/images/avatar_david_1798781478240.jpg',
+      avatarUrl: avatarDavidImg,
       bio: 'Focuses on API architecture, React performance, and distributed task processing.',
       notificationPrefs: defaultPrefs,
       createdAt: isoOffset(-150),
@@ -94,7 +98,7 @@ export function buildTechNovaDemoSnapshot(): WorkspaceSnapshot {
       jobTitle: 'Lead UI/UX Designer',
       department: 'Design',
       organizationId: ORG_ID,
-      avatarUrl: '/src/assets/images/avatar_emily_1798781478601.jpg',
+      avatarUrl: avatarEmilyImg,
       bio: 'Builds accessible component systems, workflow prototypes, and research-backed interfaces.',
       notificationPrefs: defaultPrefs,
       createdAt: isoOffset(-140),

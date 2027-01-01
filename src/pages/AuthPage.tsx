@@ -11,6 +11,7 @@ import {
 import { NexoraLogo } from '../components/NexoraLogo.tsx';
 import { useNexora } from '../context/NexoraContext.tsx';
 import { Modal } from '../components/Modal.tsx';
+import authWorkspaceHeroImg from '../assets/images/auth_workspace_hero_1798781477756.jpg';
 
 interface AuthPageProps {
   initialMode?: 'login' | 'register';
@@ -102,7 +103,7 @@ export function AuthPage({ initialMode = 'login' }: AuthPageProps) {
       <div className="hidden lg:flex lg:col-span-6 relative flex-col justify-between p-12 overflow-hidden bg-slate-900 text-white">
         {!heroImgError && (
           <img
-            src="/src/assets/images/auth_workspace_hero_1798781477756.jpg"
+            src={authWorkspaceHeroImg}
             alt="Calm modern software engineering workspace"
             referrerPolicy="no-referrer"
             onError={() => setHeroImgError(true)}

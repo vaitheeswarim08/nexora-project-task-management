@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { NexoraProvider, useNexora } from './context/NexoraContext.tsx';
 import { AppLayout } from './components/AppLayout.tsx';
 import { AuthPage } from './pages/AuthPage.tsx';
@@ -36,7 +36,7 @@ function PublicAuthGate({ mode }: { mode: 'login' | 'register' }) {
 export default function App() {
   return (
     <NexoraProvider>
-      <BrowserRouter>
+      <HashRouter>
         <Routes>
           <Route path="/login" element={<PublicAuthGate mode="login" />} />
           <Route path="/register" element={<PublicAuthGate mode="register" />} />
@@ -147,7 +147,7 @@ export default function App() {
           <Route path="/" element={<Navigate to="/login" replace />} />
           <Route path="*" element={<Navigate to="/login" replace />} />
         </Routes>
-      </BrowserRouter>
+      </HashRouter>
     </NexoraProvider>
   );
 }

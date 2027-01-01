@@ -28,7 +28,14 @@ import type {
   WorkspaceSnapshot,
 } from '../types/nexora.ts';
 import { buildTechNovaDemoSnapshot } from '../data/demoData.ts';
-import { api, extractApiError, setApiAuthToken } from '../services/api.ts';
+import {
+  api,
+  extractApiError,
+  HAS_EXTERNAL_API,
+  IS_GITHUB_PAGES,
+  setApiAuthToken,
+  SOCKET_BASE_URL,
+} from '../services/api.ts';
 import {
   calculateProjectProgress,
   computeDashboardStats,
@@ -273,12 +280,19 @@ export function NexoraProvider({ children }: { children: ReactNode }) {
       return;
     }
 
-    const socket = io({
-      path: '/socket.io',
-      auth: { token },
-      transports: ['websocket', 'polling'],
-      reconnectionAttempts: 5,
-    });
+    const socket = SOCKET_BASE_URL
+      ? io(SOCKET_BASE_URL, {
+          path: '/socket.io',
+          auth: { token },
+          transports: ['websocket', 'polling'],
+          reconnectionAttempts: 5,
+        })
+      : io({
+          path: '/socket.io',
+          auth: { token },
+          transports: ['websocket', 'polling'],
+          reconnectionAttempts: 5,
+        });
     socketRef.current = socket;
 
     socket.on('connect', () => setSocketConnected(true));
@@ -368,9 +382,9 @@ export function NexoraProvider({ children }: { children: ReactNode }) {
     };
   }, [token, isDemo, notifyToast]);
 
-  // Fetch initial backend storage status for honest settings display
+  // Fetch initial backend storage status when a backend server is available
   useEffect(() => {
-    if (isDemo) return;
+    if (isDemo || (IS_GITHUB_PAGES && !HAS_EXTERNAL_API)) return;
     api
       .get<{ storageMode: 'mongodb' | 'local-file' }>('/health')
       .then(({ data }) => {
