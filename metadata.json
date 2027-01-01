@@ -1,0 +1,6 @@
+{
+  "name": "NEXORA — Smart Project & Team Management Platform",
+  "description": "Plan Smarter. Work Better. Achieve More. Multi-user SaaS workspace with projects, Kanban boards, real-time notifications, risk detection, workload balancing, timelines, and an interactive TechNova Solutions live demo.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
